@@ -4,7 +4,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 OUT="/tmp/brandwork/brand"
 NIGHT="#14171F"; NIGHT2="#262B38"; SAND="#EFE6D4"; GOLD="#C9A25E"; WHITE="#FFFFFF"
-FONTS={k:f"/tmp/fonts/{k}.ttf" for k in ("Cinzel","Jost","Amiri")}
+FONTS={k:f"/tmp/fonts/{k}.ttf" for k in ("Cinzel","Jost","Amiri","ReemKufi")}
 _cache={}
 def text_path(text,font,size,x,y,track=0.0,anchor="middle",rtl=False):
     """returns (svg path d, width). track in em."""
@@ -68,7 +68,7 @@ def stacked(s):
     g=f'<g transform="translate({W/2-100*1.25} 0) scale(1.25)">{mark(ac,mt,li,mono)}</g>'
     d1,_=text_path("LITTLE PETRA","Cinzel",56,W/2,300,track=0.2)
     d2,w2=text_path("BEDOUIN CAMP","Jost",17,W/2,340,track=0.5)
-    d3,_=text_path("مخيم البترا الصغيرة البدوي","Amiri",34,W/2,396,rtl=True)
+    d3,_=text_path("مخيم البترا الصغيرة البدوي","ReemKufi",31,W/2,396,rtl=True)
     lx=W/2-w2/2-22
     lines=f'<path d="M{lx-46} 334h46M{W/2+w2/2+22} 334h46" stroke="{ac}" stroke-width="1.4"/>'
     body=g+f'<path d="{d1}" fill="{tx}"/><path d="{d2}" fill="{ac}"/>{lines}<path d="{d3}" fill="{tx}"/>'
@@ -80,7 +80,7 @@ def horizontal(s):
     X=150
     d1,w1=text_path("LITTLE PETRA","Cinzel",50,X,78,track=0.18,anchor="start")
     d2,w2=text_path("BEDOUIN CAMP","Jost",15,X+2,108,track=0.5,anchor="start")
-    d3,w3=text_path("مخيم البترا الصغيرة البدوي","Amiri",27,X+w1-6,150,rtl=True,anchor="end")
+    d3,w3=text_path("مخيم البترا الصغيرة البدوي","ReemKufi",25,X+w1-6,150,rtl=True,anchor="end")
     rule=f'<path d="M{X+w2+16} 103H{X+w1-8}" stroke="{ac}" stroke-width="1.2"/>'
     W=X+w1+10
     body=g+f'<path d="{d1}" fill="{tx}"/><path d="{d2}" fill="{ac}"/>{rule}<path d="{d3}" fill="{tx}"/>'

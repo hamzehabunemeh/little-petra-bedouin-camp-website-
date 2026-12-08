@@ -43,8 +43,8 @@ Gold is an accent: keep it to lines, small text and buttons. Use it for body tex
 
 | Role | English | Arabic |
 |---|---|---|
-| Display / logo | Cinzel 500 | Amiri 700 |
-| Headings | Cormorant Garamond 500–600 | Amiri 400–700 |
+| Display / logo | Cinzel 500 | Reem Kufi 500 |
+| Headings | Cormorant Garamond 500–600 | Reem Kufi 400–600 |
 | Body, buttons, labels | Jost 300–500 | Tajawal 400–500 |
 
 ## Usage
