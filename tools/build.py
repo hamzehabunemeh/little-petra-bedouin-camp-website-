@@ -100,6 +100,7 @@ def head(page, title, desc):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(full)}</title>
+<meta name="claude:search" content="A multi-page luxury website for a Bedouin desert camp near Petra, Jordan, in English and Arabic. Visitors browse tents and rates, experiences, dining, a photo gallery and location, and send a booking request. Dark night-sky design with gold accents and scroll animations, like a boutique hotel site.">
 <meta name="description" content="{escape(desc)}">
 <!-- Demo preview: keep out of search engines until the camp approves -->
 <meta name="robots" content="noindex, nofollow">
