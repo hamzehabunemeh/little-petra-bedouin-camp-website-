@@ -224,6 +224,8 @@
   /* ---------- GSAP motion ---------- */
   if (!motion) return;
   gsap.registerPlugin(ScrollTrigger);
+  // Mobile browsers resize the viewport when the address bar hides; don't recalculate pins for that.
+  ScrollTrigger.config({ ignoreMobileResize: true });
   if (window.SplitText) gsap.registerPlugin(SplitText);
 
   // Smooth scrolling
@@ -306,19 +308,31 @@
       .fromTo(dn.querySelector('.daynight__b'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3 }, 0.62);
   }
 
-  // Horizontal scroll (desktop)
+  // Horizontal scroll, pinned on every screen size
   const hs = document.querySelector('.hscroll');
   if (hs) {
-    ScrollTrigger.matchMedia({
-      '(min-width: 900px)': () => {
+    {
+      {
         const track = hs.querySelector('.hscroll__track');
+        // Size the photos from the space left under the heading so each one is fully visible while pinned.
+        const fit = () => {
+          const head = hs.querySelector('.hscroll__head');
+          const texts = [...hs.querySelectorAll('.panel__text')].map((t) => t.offsetHeight);
+          const cs = getComputedStyle(track);
+          const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+          const stagger = innerWidth < 900 ? 0 : innerHeight * (innerHeight <= 780 ? 0.03 : 0.05);
+          const room = innerHeight - head.offsetHeight - pad - Math.max(0, ...texts) - stagger - 8;
+          hs.style.setProperty('--frame-h', Math.max(180, Math.min(650, room)) + 'px');
+        };
+        fit();
+        ScrollTrigger.addEventListener('refreshInit', fit);
         const dist = () => track.scrollWidth - innerWidth;
         gsap.to(track, {
           x: () => (rtl ? dist() : -dist()), ease: 'none',
-          scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true }
+          scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: innerWidth < 900 ? 0.6 : 1, invalidateOnRefresh: true, anticipatePin: 1 }
         });
       }
-    });
+    }
   }
 
   // CTA background drift
